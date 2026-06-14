@@ -1,15 +1,20 @@
 // Prisma schema for demo-shop-data (product-api example)
-// regenerate client:  pnpm prisma:generate   (needs network for engines)
-// create up migration: pnpm gen:up-script    (needs DATABASE_URL)
+// regenerate client:  pnpm prisma:generate
+// create up migration: pnpm gen:up-script   (needs DATABASE_URL)
 
 generator client {
-  // prisma v6 "prisma-client" generator (TypeScript output, consumed via dev-condition src)
+  // ---- prisma v6 ขึ้นไป (ค่าเริ่มต้นของ template) ----
   provider               = "prisma-client"
   output                 = "../generated/client"
   moduleFormat           = "cjs"
   generatedFileExtension = "ts"
   importFileExtension    = "ts"
   binaryTargets          = ["native", "debian-openssl-1.1.x", "debian-openssl-3.0.x", "linux-musl", "linux-musl-openssl-3.0.x", "rhel-openssl-1.0.x", "linux-musl-arm64-openssl-3.0.x", "linux-musl-arm64-openssl-1.1.x"]
+
+  // ---- prisma v5: เปิด comment ชุดนี้ + ปิดชุดบน + ปรับ build เป็น build:prisma + dbclient import จาก @prisma/demo-shop-data-client ----
+  // provider      = "prisma-client-js"
+  // output        = "../../../../../node_modules/@prisma/demo-shop-data-client"
+  // binaryTargets = ["native", "debian-openssl-1.1.x", "debian-openssl-3.0.x", "linux-musl", "linux-musl-openssl-3.0.x", "rhel-openssl-1.0.x", "linux-musl-arm64-openssl-3.0.x", "linux-musl-arm64-openssl-1.1.x"]
 }
 
 datasource db {

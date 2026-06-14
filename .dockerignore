@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/coverage
+**/.nx
+**/prisma/generated
+**/.next
+**/storybook-static
+.git
