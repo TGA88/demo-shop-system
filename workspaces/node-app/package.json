@@ -107,7 +107,8 @@
     "cache:remote:reset": "./tools/remote-cache/backup.sh reset",
     "cache:full:backup": "bash tools/remote-cache/cache-helper.sh full-backup $(git rev-parse --short HEAD)",
     "cache:full:restore": "bash tools/remote-cache/cache-helper.sh full-restore $(git rev-parse --short HEAD)",
-    "cache:remote:help": "bash tools/remote-cache/cache-helper.sh help"
+    "cache:remote:help": "bash tools/remote-cache/cache-helper.sh help",
+    "gen:api-domain": "bash ./tools/gen-api-domain.sh"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.5",
