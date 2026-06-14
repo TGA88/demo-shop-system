@@ -1,4 +1,4 @@
-import { PrismaClient as GenPrismaClient, Prisma as GenPrisma } from '../prisma/generated/client/client';
+import { PrismaClient as GenPrismaClient, Prisma as GenPrisma } from '../generated/client/client';
 
 export type PrismaClient = GenPrismaClient;
 export const Prisma = GenPrisma;

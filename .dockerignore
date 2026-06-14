@@ -2,7 +2,7 @@
 **/dist
 **/coverage
 **/.nx
-**/prisma/generated
+**/generated/client
 **/.next
 **/storybook-static
 .git

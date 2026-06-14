@@ -82,4 +82,4 @@ data
 infrastructure/vol/**.so.node
 
 # prisma generated client (run: pnpm prisma:generate)
-**/prisma/generated/
+**/generated/client/
