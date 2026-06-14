@@ -1,5 +1,5 @@
 import { ResultV2 as Result, CommonFailures } from '@inh-lib/common';
-import { PRODUCT_API_CONTEXT_KEY } from '@demo-shop-system/shared-api-core';
+import { PRODUCT_API_CONTEXT_KEY } from '@demo-shop-system/shared-api-core/product-api';
 import { validateCreateProductInput } from '../business.logic';
 import { setupProcess } from '../routeSteps.logic';
 import {

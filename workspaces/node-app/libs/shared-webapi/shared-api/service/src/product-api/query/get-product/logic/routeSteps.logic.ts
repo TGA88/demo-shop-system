@@ -6,7 +6,7 @@ import { ZodType } from 'zod';
 
 import { InputDTO, OutputDTO, inputDTO } from '../dto';
 import { Repository } from '@demo-shop-system/shared-api-core/product-api/query/get-product';
-import { PRODUCT_API_CONTEXT_KEY } from '@demo-shop-system/shared-api-core';
+import { PRODUCT_API_CONTEXT_KEY } from '@demo-shop-system/shared-api-core/product-api';
 import { createMapReqToInputPreHandler } from '../../../../shared/pre-handler/create-map-req-to-input.pre-handler';
 import { authGuardPreHandler } from '../../../../shared/pre-handler/auth-guard.pre-handler';
 

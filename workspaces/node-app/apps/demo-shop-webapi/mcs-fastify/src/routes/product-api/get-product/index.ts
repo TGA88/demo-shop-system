@@ -6,7 +6,7 @@ import { TELEMETRY_CONTEXT_KEYS } from '@inh-lib/unified-telemetry-core';
 import { PrismaClient, getPrismaInstance } from '@demo-shop-system/demo-shop-data-store-prisma';
 import { Repository } from '@demo-shop-system/shared-api-core/product-api/query/get-product';
 import { GetProductRepo } from '@demo-shop-system/demo-shop-data-store-prisma/product-api/query/get-product';
-import { PRODUCT_API_CONTEXT_KEY } from '@demo-shop-system/shared-api-core';
+import { PRODUCT_API_CONTEXT_KEY } from '@demo-shop-system/shared-api-core/product-api';
 import { getProductEndpoint } from '@demo-shop-system/shared-api-service/product-api/query/get-product';
 
 const getProductRoute: FastifyPluginAsync = async (fastify): Promise<void> => {

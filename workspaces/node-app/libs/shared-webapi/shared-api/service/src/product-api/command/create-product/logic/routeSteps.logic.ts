@@ -9,7 +9,7 @@ import {
   Repository,
   CreateProductInput,
 } from '@demo-shop-system/shared-api-core/product-api/command/create-product';
-import { PRODUCT_API_CONTEXT_KEY } from '@demo-shop-system/shared-api-core';
+import { PRODUCT_API_CONTEXT_KEY } from '@demo-shop-system/shared-api-core/product-api';
 import { createMapReqToInputPreHandler } from '../../../../shared/pre-handler/create-map-req-to-input.pre-handler';
 import { authGuardPreHandler } from '../../../../shared/pre-handler/auth-guard.pre-handler';
 import { validateCreateProductInput } from './business.logic';

@@ -6,7 +6,7 @@ import { TELEMETRY_CONTEXT_KEYS } from '@inh-lib/unified-telemetry-core';
 import { PrismaClient, getPrismaInstance } from '@demo-shop-system/demo-shop-data-store-prisma';
 import { Repository } from '@demo-shop-system/shared-api-core/product-api/command/create-product';
 import { CreateProductRepo } from '@demo-shop-system/demo-shop-data-store-prisma/product-api/command/create-product';
-import { PRODUCT_API_CONTEXT_KEY } from '@demo-shop-system/shared-api-core';
+import { PRODUCT_API_CONTEXT_KEY } from '@demo-shop-system/shared-api-core/product-api';
 import { createProductEndpoint } from '@demo-shop-system/shared-api-service/product-api/command/create-product';
 
 // composition root: inject repository (prisma) เข้า DI registry ก่อนเรียก endpoint
