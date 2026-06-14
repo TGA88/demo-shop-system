@@ -31,11 +31,13 @@ workspaces/node-app/
 
 - **core** — `registry.const.ts` (DI keys) + `repository` (interface = contract, ฉีดผ่าน DI)
 - **service** — `dto.ts` (zod), `business.logic.ts` (pure logic เช่น validate), `routeSteps.logic.ts` (pre-handlers/handler + `setupProcess` wiring), `endpoint.config.ts` (`makeTelemetryEndpoint`)
-- **client** — typed `createProduct`/`getProduct` + `ProductClient`
+- **client** — public surface = `ProductClient` + เฉพาะ type ที่ต้องการ (เช่น `CreateProductInput`); fn ภายใน (`createProduct`/`getProduct`) ไม่ export ตรง consumer เรียกผ่าน client (เหตุผล option B: backend-structure.md §8)
 - **telemetry** — pipeline ผ่าน `@inh-lib/unified-telemetry-*` (demo ใช้ Console provider; production สลับเป็น OTEL exporter)
 - **auth-guard** — generic stub โชว์ "slot" ของ pre-handler (ของจริงเสียบ jwt/permission ผ่าน private overlay)
 
 flow ต่อ request: route (composition root, ฉีด repo) → `makeTelemetryEndpoint` → preHandlers (auth → map+validate → check) → handler → `ResultV2.toHttpResponse`
+
+> เพิ่ม API domain/action ใหม่ได้ด้วย scaffolding: `pnpm gen:api-domain` / `gen:api-wire` / `gen:api-action` / `gen:api-promote` / `gen:api-demote` (ดู [user guide](https://github.com/TGA88/workspace-generator/blob/main/docs/api-scaffolding.user-guide.md))
 
 ## สิ่งที่ตัวอย่างนี้สาธิต
 
