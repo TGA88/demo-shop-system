@@ -31,18 +31,6 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
-    "./product-api/command/*": {
-      "development": "./src/product-api/command/*/index.ts",
-      "types": "./dist/product-api/command/*/index.d.ts",
-      "import": "./dist/product-api/command/*/index.mjs",
-      "require": "./dist/product-api/command/*/index.js"
-    },
-    "./product-api/query/*": {
-      "development": "./src/product-api/query/*/index.ts",
-      "types": "./dist/product-api/query/*/index.d.ts",
-      "import": "./dist/product-api/query/*/index.mjs",
-      "require": "./dist/product-api/query/*/index.js"
-    },
     "./product-api": {
       "development": "./src/product-api/index.ts",
       "types": "./dist/product-api/index.d.ts",
