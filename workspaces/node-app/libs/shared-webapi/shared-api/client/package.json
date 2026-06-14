@@ -16,7 +16,7 @@
     "build": "tsup",
     "test": "pnpm run test:gen && pnpm run fix:lcov",
     "test:gen": "jest --runInBand --coverage --no-cache",
-    "fix:lcov": "bash ../../../../tools/fix_lcov_paths.sh ../../../../coverage/libs/shared-api/client ",
+    "fix:lcov": "bash ../../../../tools/fix_lcov_paths.sh ../../../../coverage/libs/shared-webapi/shared-api/client",
     "test:show": "jest --runInBand --coverage --showConfig",
     "gen:exports": "bash ../../../../tools/generate-exports.sh src ",
     "prepublishOnly": "pnpm build "
