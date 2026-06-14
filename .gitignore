@@ -83,3 +83,6 @@ infrastructure/vol/**.so.node
 
 # prisma generated client (run: pnpm prisma:generate)
 **/generated/client/
+
+# docker test log (make test)
+make-test.log
