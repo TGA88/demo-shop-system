@@ -32,6 +32,24 @@
       "import": "./dist/shop-api/query/*/index.mjs",
       "require": "./dist/shop-api/query/*/index.js",
       "types": "./dist/shop-api/query/*/index.d.ts"
+    },
+    "./product-api/command/*": {
+      "development": "./src/product-api/command/*/index.ts",
+      "import": "./dist/product-api/command/*/index.mjs",
+      "require": "./dist/product-api/command/*/index.js",
+      "types": "./dist/product-api/command/*/index.d.ts"
+    },
+    "./product-api/query/*": {
+      "development": "./src/product-api/query/*/index.ts",
+      "import": "./dist/product-api/query/*/index.mjs",
+      "require": "./dist/product-api/query/*/index.js",
+      "types": "./dist/product-api/query/*/index.d.ts"
+    },
+    "./shared/*": {
+      "development": "./src/shared/*",
+      "import": "./dist/shared/*.mjs",
+      "require": "./dist/shared/*.js",
+      "types": "./dist/shared/*.d.ts"
     }
   },
   "keywords": [],
@@ -44,7 +62,10 @@
     "@inh-lib/common": "^1.0.7",
     "@inh-lib/ddd": "^1.0.1",
     "tslib": "^2.3.0",
-    "zod": "^3.24.1"
+    "zod": "^3.24.1",
+    "@inh-lib/unified-route": "0.4.8",
+    "@inh-lib/unified-telemetry-core": "^0.3.4",
+    "@inh-lib/unified-telemetry-middleware": "0.3.20"
   },
   "sideEffects": false
 }

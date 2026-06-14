@@ -40,12 +40,31 @@
       "import": "./dist/shop-api/logics/*.mjs",
       "require": "./dist/shop-api/logics/*.js",
       "types": "./dist/shop-api/logics/*.d.ts"
+    },
+    "./product-api/command/*": {
+      "development": "./src/product-api/command/*/index.ts",
+      "import": "./dist/product-api/command/*/index.mjs",
+      "require": "./dist/product-api/command/*/index.js",
+      "types": "./dist/product-api/command/*/index.d.ts"
+    },
+    "./product-api/query/*": {
+      "development": "./src/product-api/query/*/index.ts",
+      "import": "./dist/product-api/query/*/index.mjs",
+      "require": "./dist/product-api/query/*/index.js",
+      "types": "./dist/product-api/query/*/index.d.ts"
+    },
+    "./product-api": {
+      "development": "./src/product-api/index.ts",
+      "import": "./dist/product-api/index.mjs",
+      "require": "./dist/product-api/index.js",
+      "types": "./dist/product-api/index.d.ts"
     }
   },
   "peerDependencies": {
     "@inh-lib/common": "^1.0.7",
     "@inh-lib/ddd": "^1.0.1",
-    "tslib": "^2.3.0"
+    "tslib": "^2.3.0",
+    "@inh-lib/unified-route": "0.4.8"
   },
   "sideEffects": false
 }

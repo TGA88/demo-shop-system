@@ -25,6 +25,9 @@ const apiClientConfig: Config = {
     '!**/types/**',
     '!**/*.types.*',
     '!**/*.d.ts',
+    '!**/index.{ts,tsx}',        // barrel re-exports (ไม่มี logic)
+    '!**/types.{ts,tsx}',        // type-only files
+    '!**/*.model.{ts,tsx}',      // type-only models
   ],
   moduleNameMapper: {
     '^@/(.*)$': path.resolve(__dirname, './$1'), // refs to node-app folder
