@@ -1,0 +1,53 @@
+{
+  "name": "demo-shop-web-nextjs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "next dev",
+    "lint": "eslint . && tsc",
+    "build": "next build",
+    "// === run static at local ===": "",
+    "dev-static": "next build && cp .env.development static-apps/demo-shop-web-nextjs && cp ../../../tools/next-start-static.sh static-apps/demo-shop-web-nextjs && cd static-apps/demo-shop-web-nextjs && bash next-start-static.sh && npx serve -l 3000",
+    "// === release useing release:static when building for static ===": "",
+    "release": "pnpm run release:containers",
+    "release:local": "pnpm build && cd ../../../ && bash build-script/container/release-next-app.sh demo-shop-web nextjs demo-shop-web-nextjs",
+    "release:static": "pnpm build && cd ../../../ && bash build-script/static-site/release-next-static.sh demo-shop-web nextjs demo-shop-web-nextjs",
+    "release:containers": "pnpm build && cd ../../../ && bash build-script/container/release-next-app.sh demo-shop-web nextjs demo-shop-web-nextjs",
+    "fix:lcov": "bash ../../../tools/fix_lcov_paths.sh ../../../coverage/apps/demo-shop-web/nextjs",
+    "test": "pnpm run test:gen && pnpm run fix:lcov",
+    "test:gen": "jest --runInBand --coverage --no-cache",
+    "test:show": "jest --runInBand --coverage --showConfig",
+    "// === 🔧 Build Docker when Build nextjs as standalone mode ===": "",
+    "docker:build": "docker image prune -f && cd ../../../release && docker build -f container-apps/demo-shop-web/nextjs/Dockerfile -t demo-shop-web-nextjs .",
+    "docker:run": "docker rm -f demo-shop-web-nextjs  && cd ../../../release && docker run -p 4001:3000 --env-file container-apps/demo-shop-web/nextjs/.env --name demo-shop-web-nextjs demo-shop-web-nextjs:latest  ",
+    "docker:start": "docker start demo-shop-web-nextjs",
+    "docker:stop": "docker stop demo-shop-web-nextjs",
+    "docker:remove": "docker rm  -f -v demo-shop-web-nextjs && docker rmi demo-shop-web-nextjs ",
+    "// === 🔧 Build Docker when Build nextjs as Static mode for artifact website ===": "",
+    "docker:artifact:build": "docker image prune -f && cd ../../../release && docker build -f static-apps/Dockerfile.artifact-demo-shop-web-nextjs -t demo-shop-web-nextjs:$(git rev-parse HEAD) .",
+    "docker:artifact:restore": "cd ../../../release && docker create --name artifact-demo-shop-web-nextjs demo-shop-web-nextjs:$(git rev-parse HEAD) && docker cp artifact-demo-shop-web-nextjs:/artifacts ./static-apps/demo-shop-web-nextjs && docker rm -f artifact-demo-shop-web-nextjs"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.13.3",
+    "@emotion/styled": "^11.13.0",
+    "@inh-lib/common": "^1.1.0",
+    "@inh-lib/ddd": "^1.0.1",
+    "@mui/icons-material": "^6.1.7",
+    "@mui/material": "^6.1.7",
+    "@mui/x-data-grid": "^7.22.2",
+    "next": "^14.2.20",
+    "next-intl": "^3.23.5"
+  },
+  "devDependencies": {
+    "eslint-config-next": "14.2.3"
+  },
+  "nx": {
+    "targets": {
+      "build": {
+        "dependsOn": [
+          "^build"
+        ]
+      }
+    }
+  }
+}

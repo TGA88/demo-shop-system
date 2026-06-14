@@ -1,0 +1,24 @@
+{
+  "name": "@demo-shop-system/demo-shop-web-config",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/types/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "scripts": {
+    "build": "tsc --p tsconfig.build.json && vite build",
+    "build:showConfig": "tsc --p tsconfig.build.json --showconfig",
+    "lint": "eslint . && tsc",
+    "fix:lcov": "bash ../../tools/fix_lcov_paths.sh ../../coverage/libs/demo-shop-web/config"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "extends": "../../tsconfig.features.base.json",
+  // "extends":"./../../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@demo-shop-lib/*": ["./lib/*"],
+      "@feature-product/*": ["./lib/feature-product/*"],
+      "@ui-components/*": ["./lib/ui-components/*"],
+      "@ui-functions/*": ["./lib/ui-functions/*"],
+      "@ui-state-redux/*": ["./lib/ui-state-redux/*"]
+    },
+    // //  this options only for using reference path
+    // "noEmit": false,
+    // "composite": true,
+    // "emitDeclarationOnly": true,
+    // "outDir": "dist",
+    // ========
+    // "tsBuildInfoFile": "./node_modules/.tmp/../../tsconfig.lib.tsbuildinfo",
+    // "rootDir": "lib",
+    /* Bundler mode */
+    "moduleDetection": "force",
+    "rootDir": "lib"
+  },
+  "include": ["lib"],
+  "exclude": ["**/*.test.*", "**/*.spec.*", "**/*.stories.*", "**/mocks", "**/setupTest.*"]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "@demo-shop-system/shared-api-service",
+  "version": "1.0.0",
+  "description": "",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "lint": "tsc -p tsconfig.json && eslint ./src",
+    "build": "tsup --config ../../../tsup.lib.config.ts",
+    "test": "pnpm run test:gen && pnpm run fix:lcov",
+    "test:gen": "jest --runInBand --coverage --no-cache",
+    "fix:lcov": "bash ../../../../tools/fix_lcov_paths.sh ../../../../coverage/libs/shared-webapi/shared-api/service",
+    "test:show": "jest --runInBand --coverage --showConfig",
+    "showConfig": "tsc --showConfig"
+  },
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./shop-api/command/*": {
+      "development": "./src/shop-api/command/*/index.ts",
+      "import": "./dist/shop-api/command/*/index.mjs",
+      "require": "./dist/shop-api/command/*/index.js",
+      "types": "./dist/shop-api/command/*/index.d.ts"
+    },
+    "./shop-api/query/*": {
+      "development": "./src/shop-api/query/*/index.ts",
+      "import": "./dist/shop-api/query/*/index.mjs",
+      "require": "./dist/shop-api/query/*/index.js",
+      "types": "./dist/shop-api/query/*/index.d.ts"
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@demo-shop-system/shared-api-core": "workspace:^"
+  },
+  "peerDependencies": {
+    "@inh-lib/common": "^1.0.7",
+    "@inh-lib/ddd": "^1.0.1",
+    "tslib": "^2.3.0",
+    "zod": "^3.24.1"
+  },
+  "sideEffects": false
+}

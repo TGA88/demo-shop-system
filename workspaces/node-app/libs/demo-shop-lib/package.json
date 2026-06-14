@@ -1,0 +1,82 @@
+{
+  "name": "@demo-shop-system/demo-shop-lib",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "dist/main.cjs",
+  "module": "dist/main.js",
+  "types": "dist/types/main.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "exports": {
+    ".": {
+      "development": [
+        "./lib/main.tsx",
+        "./lib/main.ts"
+      ],
+      "types": "./dist/types/main.d.ts",
+      "import": "./dist/main.js",
+      "require": "./dist/main.cjs"
+    },
+    "./components/*": {
+      "development": [
+        "./lib/components/*/*.tsx",
+        "./lib/components/*/*.ts"
+      ],
+      "types": "./dist/types/components/*/*.d.ts",
+      "import": "./dist/components/*/*.js",
+      "require": "./dist/components/*/*.cjs"
+    },
+    "./containers/*": {
+      "development": [
+        "./lib/containers/*/*.tsx",
+        "./lib/containers/*/*.ts"
+      ],
+      "types": "./dist/types/containers/*/*.d.ts",
+      "import": "./dist/containers/*/*.js",
+      "require": "./dist/containers/*/*.cjs"
+    },
+    "./hooks/*": {
+      "development": [
+        "./lib/hooks/*/*.tsx",
+        "./lib/hooks/*/*.ts"
+      ],
+      "types": "./dist/types/hooks/*/*.d.ts",
+      "import": "./dist/hooks/*/*.js",
+      "require": "./dist/hooks/*/*.cjs"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --p tsconfig.build.json && vite build",
+    "build:showConfig": "tsc --p tsconfig.build.json --showconfig",
+    "lint": "eslint . && tsc",
+    "preview": "vite preview",
+    "test": "pnpm run test:gen && pnpm run fix:lcov",
+    "test:gen": "jest --runInBand --coverage --no-cache",
+    "fix:lcov": "bash ../../tools/fix_lcov_paths.sh ../../coverage/libs/demo-shop-lib/",
+    "test:show": "jest --runInBand --coverage --showConfig",
+    "add:front-skelton": "bash ../../tools/gen_front_skelton.sh lib",
+    "update:alias-paths": "bash ../../tools/update_alias_path.sh demo-shop-lib",
+    "update:config": "bash ../../tools/update_config_path.sh",
+    "gen:exports": "bash ../../tools/generate-exports.sh lib js cjs "
+  },
+  "peerDependencies": {
+    "@emotion/react": "^11.13.3",
+    "@emotion/styled": "^11.13.0",
+    "@mui/icons-material": "^6.1.7",
+    "@mui/material": "^6.1.7",
+    "@mui/x-data-grid": "^7.22.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@reduxjs/toolkit": "^2.0.0"
+  }
+}

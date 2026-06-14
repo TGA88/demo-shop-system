@@ -1,0 +1,33 @@
+{
+  "name": "storybook-host-demo-shop",
+  "version": "1.0.0",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "build": "pnpm build:libs && storybook build",
+    "build:libs": "cd ../../ && pnpm build:frontend-libs",
+    "show": "tsc --showconfig",
+    "release": "pnpm release-storybook",
+    "release:only": "cd ../../ && bash build-script/container/release-storybook-app.sh demo-shop",
+    "release-storybook": "pnpm build && cd ../../ && bash build-script/container/release-storybook-app.sh demo-shop",
+    "update:storybook_alias": "cd ../../../../../demo-shop-system && bash workspaces/node-app/tools/update_storybookhost_alias.sh . demo-shop "
+  },
+  "dependencies": {
+    "@emotion/react": "^11.13.3",
+    "@emotion/styled": "^11.13.0",
+    "@mui/icons-material": "^6.1.7",
+    "@mui/material": "^6.1.7",
+    "@mui/x-data-grid": "^7.22.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "msw,vite ติดตั้งไ้ว้ที่ root workspace แล้ว",
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  }
+}
