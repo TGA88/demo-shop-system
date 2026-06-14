@@ -1,5 +1,5 @@
 import { CommonFailures, ResultV2 as Result } from '@inh-lib/common';
-import { getRegistryItem, UnifiedHandlerFn } from '@inh-lib/unified-route';
+import { getRegistryItem, UnifiedHandlerFn, UnifiedPreHandlerFn } from '@inh-lib/unified-route';
 import { TELEMETRY_CONTEXT_KEYS } from '@inh-lib/unified-telemetry-core';
 import { TelemetryMiddlewareService } from '@inh-lib/unified-telemetry-middleware';
 import { ZodType } from 'zod';
@@ -11,7 +11,8 @@ import {
 } from '@demo-shop-system/shared-api-core/product-api/command/create-product';
 import { PRODUCT_API_CONTEXT_KEY } from '@demo-shop-system/shared-api-core';
 import { createMapReqToInputPreHandler } from '../../../../shared/pre-handler/create-map-req-to-input.pre-handler';
-import { validateCreateProductInput } from './validate-create-product-input.logic';
+import { authGuardPreHandler } from '../../../../shared/pre-handler/auth-guard.pre-handler';
+import { validateCreateProductInput } from './business.logic';
 
 // helper: ดึง telemetry (logger + traceId) จาก registry
 const getTelemetry = (
@@ -88,3 +89,16 @@ export const processCreateProductInRepoHandler: UnifiedHandlerFn = async (contex
   const output: OutputDTO = { id: result.getValue().id, sku: result.getValue().sku };
   return Result.ok(output).withTraceId(traceId as string).toHttpResponse(context.response);
 };
+
+// setupProcess = wiring (ลำดับ pre-handlers + handler). pre-handler บริษัทเสียบเพิ่มผ่าน private overlay
+export function setupProcess(): { preHandlers: UnifiedPreHandlerFn[]; handler: UnifiedHandlerFn } {
+  return {
+    preHandlers: [
+      authGuardPreHandler, // <-- slot: ของจริงใช้ jwtAuth + permission
+      mapReqToInputPreHandler,
+      processCheckRequiredFieldPreHandler,
+      processCheckDuplicateInRepoPreHandler,
+    ],
+    handler: processCreateProductInRepoHandler,
+  };
+}

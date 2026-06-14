@@ -1,5 +1,5 @@
 import { ResultV2 as Result } from '@inh-lib/common';
-import { getRegistryItem, UnifiedHandlerFn } from '@inh-lib/unified-route';
+import { getRegistryItem, UnifiedHandlerFn, UnifiedPreHandlerFn } from '@inh-lib/unified-route';
 import { TELEMETRY_CONTEXT_KEYS } from '@inh-lib/unified-telemetry-core';
 import { TelemetryMiddlewareService } from '@inh-lib/unified-telemetry-middleware';
 import { ZodType } from 'zod';
@@ -8,6 +8,7 @@ import { InputDTO, OutputDTO, inputDTO } from '../dto';
 import { Repository } from '@demo-shop-system/shared-api-core/product-api/query/get-product';
 import { PRODUCT_API_CONTEXT_KEY } from '@demo-shop-system/shared-api-core';
 import { createMapReqToInputPreHandler } from '../../../../shared/pre-handler/create-map-req-to-input.pre-handler';
+import { authGuardPreHandler } from '../../../../shared/pre-handler/auth-guard.pre-handler';
 
 const getTelemetry = (
   context: Parameters<UnifiedHandlerFn>[0],
@@ -47,3 +48,11 @@ export const processGetProductInRepoHandler: UnifiedHandlerFn = async (context) 
   };
   return Result.ok(output).withTraceId(traceId as string).toHttpResponse(context.response);
 };
+
+// get-product ไม่มี pure logic แยก -> ไม่มี business.logic; setupProcess อยู่กับ steps
+export function setupProcess(): { preHandlers: UnifiedPreHandlerFn[]; handler: UnifiedHandlerFn } {
+  return {
+    preHandlers: [authGuardPreHandler, mapReqToInputPreHandler],
+    handler: processGetProductInRepoHandler,
+  };
+}

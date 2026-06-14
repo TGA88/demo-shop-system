@@ -31,18 +31,6 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
-    "./shop-api/command/send-email": {
-      "development": "./src/shop-api/command/send-email/index.ts",
-      "types": "./dist/shop-api/command/send-email/index.d.ts",
-      "import": "./dist/shop-api/command/send-email/index.mjs",
-      "require": "./dist/shop-api/command/send-email/index.js"
-    },
-    "./shop-api/types": {
-      "development": "./src/shop-api/types/index.ts",
-      "types": "./dist/shop-api/types/index.d.ts",
-      "import": "./dist/shop-api/types/index.mjs",
-      "require": "./dist/shop-api/types/index.js"
-    },
     "./product-api/command/*": {
       "development": "./src/product-api/command/*/index.ts",
       "types": "./dist/product-api/command/*/index.d.ts",

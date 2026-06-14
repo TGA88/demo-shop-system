@@ -1,2 +1,2 @@
-export * from './shop-api/types'
-export * from './client'
+export * from './product-api';
+export * from './client';

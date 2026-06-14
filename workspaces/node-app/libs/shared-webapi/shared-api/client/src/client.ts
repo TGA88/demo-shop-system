@@ -1,18 +1,11 @@
-
-import { sendEmail } from '@shared-api-client/shop-api/command/send-email/send-email';
-import { SendEmailRequest } from '@shared-api-client/shop-api/command/send-email/send-email.types';
 import { InhHttpClient } from '@inh-lib/common';
+import { CustomHeader } from './product-api/types';
+import { ProductClient } from './product-api/client';
 
-
-export class ExmApiClient {
-
-private inhClient: InhHttpClient;
-    constructor(inhClient: InhHttpClient) {
-        this.inhClient = inhClient;
-      
-    }
-
-    sendEmail = async (input: SendEmailRequest):ReturnType<typeof sendEmail> => {
-        return await sendEmail(input, this.inhClient);
-    };
+// aggregate client รวมทุก domain client ของระบบ (ตอนนี้มี product)
+export class DemoShopApiClient {
+  readonly product: ProductClient;
+  constructor(inhClient: InhHttpClient, customHeader?: CustomHeader) {
+    this.product = new ProductClient(inhClient, customHeader);
+  }
 }

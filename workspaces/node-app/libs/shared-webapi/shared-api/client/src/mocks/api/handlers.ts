@@ -1,28 +1,24 @@
 import { http, HttpResponse } from 'msw';
-import { SendEmailRequest,SendEmailResponse } from '@shared-api-client/shop-api/command/send-email/send-email.types';
 
-
-const mockUsers: SendEmailRequest = {
-  to: ['test@example.com'],
-  subject: 'Test Subject',
-  template: 'default-template'
-}
-
+// demo mock handlers — product-api
 export const handlers = [
-  http.get('/api/users', () => {
-    return HttpResponse.json(mockUsers);
+  http.get('/product-api/get-product/:id', ({ params }) => {
+    return HttpResponse.json({
+      statusCode: 200,
+      isSuccess: true,
+      codeResult: 'SUCCESS',
+      message: 'ok',
+      dataResult: { id: params['id'], name: 'Mock', sku: 'SKU-MOCK', price: 0 },
+    });
   }),
-
-  
-  http.post('/api/notify/:id', async ({ params, request }) => {
-    console.log("params",params)
-    const updatedUser = await request.json() as SendEmailResponse;
-    return HttpResponse.json(updatedUser);
+  http.post('/product-api/create-product', async ({ request }) => {
+    const body = (await request.json()) as { sku?: string };
+    return HttpResponse.json({
+      statusCode: 200,
+      isSuccess: true,
+      codeResult: 'SUCCESS',
+      message: 'ok',
+      dataResult: { id: 'p-mock', sku: body?.sku ?? 'SKU-MOCK' },
+    });
   }),
-
-  
-  http.delete('/api/users/:id', ({ params }) => {
-    console.log("params",params)
-    return HttpResponse.json({ success: true });
-  })
 ];
