@@ -1,0 +1,25 @@
+{
+  "key": "e1",
+  "desc": "create-product input ไม่ครบ → 422 (PARSE_FAIL จาก zod ที่ขอบ)",
+  "withRequest": {
+    "method": "post",
+    "path": "/product-api/create-product",
+    "headers": {
+      "content-type": "application/json",
+      "authorization": "Bearer test-user",
+      "x-tenant-id": "TENANT_01"
+    },
+    "body": {},
+    "query": {},
+    "params": {}
+  },
+  "withResponse": {
+    "status": 422,
+    "headers": {},
+    "body": {
+      "statusCode": 422,
+      "isSuccess": false,
+      "codeResult": "PARSE_FAIL"
+    }
+  }
+}
