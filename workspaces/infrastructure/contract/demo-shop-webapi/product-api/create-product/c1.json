@@ -1,0 +1,32 @@
+{
+  "key": "c1",
+  "desc": "create-product สำเร็จ (200 OK)",
+  "withRequest": {
+    "method": "post",
+    "path": "/product-api/create-product",
+    "headers": {
+      "content-type": "application/json",
+      "authorization": "Bearer test-user",
+      "x-tenant-id": "TENANT_01"
+    },
+    "body": { "name": "Contract Test Mug", "sku": "TEST-CREATE-PRODUCT-01", "price": 149.5 },
+    "query": {},
+    "params": {}
+  },
+  "withResponse": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "statusCode": 200,
+      "isSuccess": true,
+      "codeResult": "OK",
+      "message": "OK",
+      "dataResult": { "id": "<db-generated-uuid>", "sku": "TEST-CREATE-PRODUCT-01" }
+    }
+  },
+  "assertDb": {
+    "query": "SELECT name, sku, price FROM product WHERE sku = 'TEST-CREATE-PRODUCT-01'",
+    "rowCount": 1,
+    "row": { "name": "Contract Test Mug", "sku": "TEST-CREATE-PRODUCT-01", "price": 149.5 }
+  }
+}

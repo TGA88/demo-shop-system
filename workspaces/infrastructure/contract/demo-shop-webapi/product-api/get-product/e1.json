@@ -1,0 +1,26 @@
+{
+  "key": "e1",
+  "desc": "get-product ไม่พบ id → 404 (NOT_FOUND)",
+  "_note": "route คือ /:id (id เป็น path param เสมอ) → validate-fail (422) ยิงผ่าน HTTP ไม่ได้; error case จริงของ query นี้คือ NOT_FOUND",
+  "withRequest": {
+    "method": "get",
+    "path": "/product-api/get-product/NON-EXISTENT-ID-0000",
+    "headers": {
+      "content-type": "application/json",
+      "authorization": "Bearer test-user",
+      "x-tenant-id": "TENANT_01"
+    },
+    "body": {},
+    "query": {},
+    "params": { "id": "NON-EXISTENT-ID-0000" }
+  },
+  "withResponse": {
+    "status": 404,
+    "headers": {},
+    "body": {
+      "statusCode": 404,
+      "isSuccess": false,
+      "codeResult": "NOT_FOUND"
+    }
+  }
+}

@@ -27,7 +27,7 @@
     "release": "pnpm run build && cd ../../../../ && bash build-script/container/release-prisma-liquibase-migration.sh shared-webapi demo-shop-data store-prisma",
     "gen:exports": "bash ../../../../tools/generate-exports.sh src",
     "fix:lcov": "bash ../../../../tools/fix_lcov_paths.sh ../../../../coverage/libs/shared-webapi/demo-shop-data/store-prisma",
-    "_postinstall": "prisma generate"
+    "postinstall": "prisma generate"
   },
   "exports": {
     ".": {

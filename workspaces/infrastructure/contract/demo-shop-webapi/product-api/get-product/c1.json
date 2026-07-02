@@ -1,0 +1,32 @@
+{
+  "key": "c1",
+  "desc": "get-product สำเร็จ (200 OK · row มาจาก domain seed)",
+  "withRequest": {
+    "method": "get",
+    "path": "/product-api/get-product/SEED-PRODUCT-0001",
+    "headers": {
+      "content-type": "application/json",
+      "authorization": "Bearer test-user",
+      "x-tenant-id": "TENANT_01"
+    },
+    "body": {},
+    "query": {},
+    "params": { "id": "SEED-PRODUCT-0001" }
+  },
+  "withResponse": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "statusCode": 200,
+      "isSuccess": true,
+      "codeResult": "OK",
+      "message": "OK",
+      "dataResult": {
+        "id": "SEED-PRODUCT-0001",
+        "sku": "SEED-SKU-0001",
+        "name": "Seeded Product",
+        "price": 99.5
+      }
+    }
+  }
+}

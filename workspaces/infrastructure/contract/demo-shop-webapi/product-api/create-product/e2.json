@@ -1,0 +1,30 @@
+{
+  "key": "e2",
+  "desc": "create-product sku ซ้ำ → 409 (CONFLICT) · ใช้ case-level setup/teardown (seed row เฉพาะเคสนี้)",
+  "withRequest": {
+    "method": "post",
+    "path": "/product-api/create-product",
+    "headers": {
+      "content-type": "application/json",
+      "authorization": "Bearer test-user",
+      "x-tenant-id": "TENANT_01"
+    },
+    "body": { "name": "Should Not Overwrite", "sku": "TEST-DUP-SKU-01", "price": 10 },
+    "query": {},
+    "params": {}
+  },
+  "withResponse": {
+    "status": 409,
+    "headers": {},
+    "body": {
+      "statusCode": 409,
+      "isSuccess": false,
+      "codeResult": "CONFLICT"
+    }
+  },
+  "assertDb": {
+    "query": "SELECT name FROM product WHERE sku = 'TEST-DUP-SKU-01'",
+    "rowCount": 1,
+    "row": { "name": "Pre-existing Product" }
+  }
+}
