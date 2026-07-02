@@ -1,7 +1,10 @@
-# Dockerfile.test — full backend verification incl prisma v6 generate, in a container.
-# ใช้เมื่ออยากทดสอบ backend (รวม store-prisma ที่ต้อง prisma generate) โดยไม่ต้อง install อะไรลงเครื่อง
-#   make test       # หรือ: docker build -f Dockerfile.test .
-# container มี network โหลด prisma engine ได้ และ build จะ fail ถ้ามี lint/test/tsc พัง
+# Dockerfile.verify-backend — node-app backend verification (lint + tsc + unit test) ในคอนเทนเนอร์
+#   make verify-backend      # หรือ: docker build -f workspaces/node-app/Dockerfile.verify-backend workspaces/node-app
+# ตรวจ backend ของ node-app (service + dependency: core/service/client/store-prisma + webapi lint) รวม prisma v6 generate
+#   โดยไม่ต้อง install อะไรลงเครื่อง · build จะ fail ถ้ามี lint/test/tsc พัง (เขียว = CMD echo ✅)
+# ⚠️ verify image ของ **stack เดียว** (node-app) · workspace แบบ multi-stack (dotnet-app/springboot-app) แต่ละ stack มี verify ของตัวเอง (คนละ toolchain)
+# ต่างจาก `make api-test` (black-box: compose ยก DB+API จริงแล้วยิง HTTP) — คนละ layer
+# build context = workspaces/node-app (ตรง convention compose api · reuse node-app/.dockerignore กัน host artifacts)
 FROM node:22-bookworm-slim
 
 RUN apt-get update \
@@ -10,7 +13,7 @@ RUN apt-get update \
 RUN corepack enable
 
 WORKDIR /app
-COPY workspaces/node-app/ ./
+COPY . ./
 
 RUN pnpm install --no-frozen-lockfile
 
