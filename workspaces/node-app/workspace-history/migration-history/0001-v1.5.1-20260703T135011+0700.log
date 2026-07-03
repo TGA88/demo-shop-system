@@ -1,0 +1,52 @@
+==== migration run #0001 ====
+migration : migration-v1.5.1.sh   (1.5.0 -> 1.5.1)
+started   : 2026-07-03T13:50:11+0700
+generator : 7b21b03  (branch feat/gen-infra-sync)
+workspace : demo-shop-system
+command   : bash migration-v1.5.1.sh /Users/tiger88/workspaces/TGA88/demo-shop-system
+------------------------------------------------------------
+=== [migration-v1.5.1] re-sync generic infra ===
+  === [sync-infra] demo-shop-system (system=node-app) ===
+    = unchanged node-app/.dockerignore
+    = unchanged node-app/Dockerfile.verify-backend
+    = unchanged node-app/Dockerfile.verify-nx-backend
+    = unchanged node-app/tools/fix_lcov_paths.sh
+    = unchanged node-app/tools/gen-api-action.sh
+    + added     node-app/tools/gen-api-contract.sh
+    = unchanged node-app/tools/gen-api-demote.sh
+    = unchanged node-app/tools/gen-api-domain.sh
+    = unchanged node-app/tools/gen-api-promote.sh
+    = unchanged node-app/tools/gen-api-wire.sh
+    + added     node-app/tools/gen-infra.sh
+    = unchanged node-app/tools/gen_front_skelton.sh
+    = unchanged node-app/tools/generate-exports.sh
+    = unchanged node-app/tools/get-changed-projects.sh
+    = unchanged node-app/tools/next-start-static.sh
+    = unchanged node-app/tools/next-start.sh
+    = unchanged node-app/tools/nx-script/cache-diagnostic.sh
+    = unchanged node-app/tools/nx-script/cache-management-guide-v2.md
+    = unchanged node-app/tools/nx-script/cache-management-guide.md
+    = unchanged node-app/tools/nx-script/cache-manager.sh
+    = unchanged node-app/tools/nx-script/cache-repair.sh
+    = unchanged node-app/tools/nx-script/cache-stats-v2.sh
+    = unchanged node-app/tools/nx-script/cache-utilities.sh
+    = unchanged node-app/tools/nx-script/cache-validation.sh
+    = unchanged node-app/tools/nx-script/enhanced-hash-detector.sh
+    = unchanged node-app/tools/nx-script/nx-cache-cleanup-v2.sh
+    = unchanged node-app/tools/nx-script/nx-script-guilde.md
+    = unchanged node-app/tools/nx-script/project-cache-cleanup-v2.sh
+    = unchanged node-app/tools/nx-script/project-cache-details.sh
+    = unchanged node-app/tools/nx-script/project-optimize.sh
+    = unchanged node-app/tools/remote-cache/backup.sh
+    = unchanged node-app/tools/remote-cache/cache-helper.sh
+    = unchanged node-app/tools/replace_spacing.sh
+    = unchanged node-app/tools/update_alias_path.sh
+    = unchanged node-app/tools/update_config_path.sh
+    = unchanged node-app/tools/update_storybookhost_alias.sh
+    = unchanged .gitattributes
+    = unchanged .editorconfig
+  === [sync-infra] done: +2 added · ~0 updated · =36 unchanged ===
+=== [migration-v1.5.1] done ===
+------------------------------------------------------------
+finished  : 2026-07-03T13:50:11+0700
+status    : OK  (exit 0)
