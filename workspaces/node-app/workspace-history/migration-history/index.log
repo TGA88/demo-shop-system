@@ -1,0 +1,2 @@
+# seq | timestamp | from -> to | migration | status | gen | detail
+0001 | 2026-07-03T13:50:11+0700 | 1.5.0 -> 1.5.1 | migration-v1.5.1.sh | OK   | 7b21b03 | 0001-v1.5.1-20260703T135011+0700.log
