@@ -4,6 +4,9 @@ packages:
   - 'apps/**'
   # all packages in sub dirs of libs/
   - 'libs/**'
+  # cross-repo publishable packages (public scope) — split by environment: frontend/ | backend/
+  # criterion: publishConfig.access === 'public' -> here ; 'restricted' -> libs/
+  - 'packages/**'
   # all packages in sub dirs of storybook/
   - 'storybook-host/**'
   # exclude packages that are inside test directories

@@ -1,0 +1,64 @@
+==== migration run #0004 ====
+migration : migration-v1.6.0.sh   (rerun@1.6.0 -> 1.6.0)
+started   : 2026-07-28T22:24:19+0700
+generator : c8814f4  (branch feat/v1.6.0-release)
+workspace : demo-shop-system
+command   : bash migration-v1.6.0.sh /Users/tiger88/workspaces/TGA88/demo-shop-system
+------------------------------------------------------------
+=== [migration-v1.6.0] (1/2) sync generic infra (tools/ + verify Dockerfiles + conventions) ===
+  === [sync-infra] demo-shop-system (system=node-app) ===
+    = unchanged node-app/.dockerignore
+    = unchanged node-app/Dockerfile.verify-backend
+    = unchanged node-app/Dockerfile.verify-nx-backend
+    = unchanged node-app/tools/fix_lcov_paths.sh
+    = unchanged node-app/tools/gen-api-action.sh
+    = unchanged node-app/tools/gen-api-contract.sh
+    = unchanged node-app/tools/gen-api-demote.sh
+    = unchanged node-app/tools/gen-api-domain.sh
+    = unchanged node-app/tools/gen-api-promote.sh
+    = unchanged node-app/tools/gen-api-wire.sh
+    = unchanged node-app/tools/gen-infra.sh
+    = unchanged node-app/tools/gen_front_skelton.sh
+    = unchanged node-app/tools/generate-exports-web.sh
+    = unchanged node-app/tools/generate-exports.sh
+    = unchanged node-app/tools/get-changed-projects.sh
+    = unchanged node-app/tools/next-start-static.sh
+    = unchanged node-app/tools/next-start.sh
+    = unchanged node-app/tools/nx-script/cache-diagnostic.sh
+    = unchanged node-app/tools/nx-script/cache-management-guide-v2.md
+    = unchanged node-app/tools/nx-script/cache-management-guide.md
+    = unchanged node-app/tools/nx-script/cache-manager.sh
+    = unchanged node-app/tools/nx-script/cache-repair.sh
+    = unchanged node-app/tools/nx-script/cache-stats-v2.sh
+    = unchanged node-app/tools/nx-script/cache-utilities.sh
+    = unchanged node-app/tools/nx-script/cache-validation.sh
+    = unchanged node-app/tools/nx-script/enhanced-hash-detector.sh
+    = unchanged node-app/tools/nx-script/nx-cache-cleanup-v2.sh
+    = unchanged node-app/tools/nx-script/nx-script-guilde.md
+    = unchanged node-app/tools/nx-script/project-cache-cleanup-v2.sh
+    = unchanged node-app/tools/nx-script/project-cache-details.sh
+    = unchanged node-app/tools/nx-script/project-optimize.sh
+    = unchanged node-app/tools/remote-cache/backup.sh
+    = unchanged node-app/tools/remote-cache/cache-helper.sh
+    = unchanged node-app/tools/replace_spacing.sh
+    = unchanged node-app/tools/update_alias_path.sh
+    = unchanged node-app/tools/update_config_path.sh
+    = unchanged node-app/tools/update_storybookhost_alias.sh
+    = unchanged .gitattributes
+    = unchanged .editorconfig
+    = unchanged WORKSPACE.md
+  === [sync-infra] done: +0 added · ~0 updated · =40 unchanged ===
+=== [migration-v1.6.0] (2/2) packages/ taxonomy (workspace-owned files) ===
+  ✔ pnpm-workspace.yaml: มี packages/** อยู่แล้ว — ข้าม
+  ✔ package.json: globs มี packages/ อยู่แล้ว (หรือไม่มี arm ให้เติม) — ข้าม
+
+  ℹ️  หมายเหตุขอบเขต (อ่านก่อนงง):
+     • ที่ migration ทำให้ = tooling/infra ของ workspace (tools/ · verify Dockerfiles · workspace globs)
+     • โครง **project template** ที่เปลี่ยนใน 1.6.0 (feature-*/pages+logic · storybook-host test-runner ·
+       web-config) มีผลกับ **project ที่ generate ใหม่เท่านั้น** — ของเดิมไม่ถูกย้อนโครงให้ (โดยตั้งใจ)
+     • frontend lib เดิมที่อยากได้โครงใหม่ → ย้ายมือตาม handbook `frontend-structure §3`
+     • หลัง migration: `pnpm install` (workspace glob เปลี่ยน) แล้วรัน lint/test ของ workspace ตามปกติ
+=== [migration-v1.6.0] done ===
+------------------------------------------------------------
+finished  : 2026-07-28T22:24:19+0700
+status    : OK  (exit 0)
