@@ -17,8 +17,8 @@
       "@/*": ["../../*"],
       "@root/*": ["../../../../*"],
       "@feature-product/*": ["../../libs/demo-shop-lib/lib/feature-product/*"],
-      "@ui-functions/*": ["../../libs/demo-shop-lib/lib/ui-functions/*"],
       "@ui-components/*": ["../../libs/demo-shop-lib/lib/ui-components/*"],
+      "@ui-functions/*": ["../../libs/demo-shop-lib/lib/ui-functions/*"],
       "@ui-state-redux/*": ["../../libs/demo-shop-lib/lib/ui-state-redux/*"]
     },
 

@@ -1,0 +1,13 @@
+==== migration run #0005 ====
+migration : migration-v1.7.0.sh   (1.6.0 -> 1.7.0)
+started   : 2026-07-30T16:23:41+0700
+generator : a7ba613  (branch main)
+workspace : demo-shop-system
+command   : bash migration-v1.7.0.sh /Users/tiger88/workspaces/TGA88/demo-shop-system
+------------------------------------------------------------
+migration v1.7.0: no-op — template-only release (web scaffold mode)
+  · โปรเจกต์ใหม่: new-web.sh <ws> <name> [gen-dir] [standalone|static]  (default standalone)
+  · แอปที่มีอยู่แล้วใน /Users/tiger88/workspaces/TGA88/demo-shop-system ไม่ถูกแตะ
+------------------------------------------------------------
+finished  : 2026-07-30T16:23:41+0700
+status    : OK  (exit 0)

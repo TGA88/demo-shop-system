@@ -1,0 +1,24 @@
+==== migration run #0006 ====
+migration : migration-v1.7.1.sh   (1.7.0 -> 1.7.1)
+started   : 2026-07-30T16:23:41+0700
+generator : a7ba613  (branch main)
+workspace : demo-shop-system
+command   : bash migration-v1.7.1.sh /Users/tiger88/workspaces/TGA88/demo-shop-system
+------------------------------------------------------------
+migration v1.7.1: storybook scope + verify OOM knob
+  [1/3] sync tools/
+    ~ updated   tools/update_storybookhost_alias.sh
+    ~ updated   tools/update_alias_path.sh
+  [2/3] patch Dockerfile.verify-* (targeted · ไม่ทับทั้งไฟล์)
+    ~ patched   node-app/Dockerfile.verify-backend
+    ~ patched   node-app/Dockerfile.verify-nx-backend
+  [3/3] ตรวจ scope ของ storybook host
+    ! demo-shop: stories ยังเป็น 'libs/**' = ครอบทุก base
+        → แก้เป็น 'libs/<lib ของ base นี้>/**/…' ใน /Users/tiger88/workspaces/TGA88/demo-shop-system/workspaces/node-app/storybook-host/demo-shop/.storybook/main.ts
+
+  ⇒ ต้องทำต่อด้วยมือ: รัน 'pnpm update:storybook_alias' ที่ storybook host แต่ละตัว
+    (tool ตัวใหม่จะล้าง alias ข้าม base ที่ถูกเขียนไว้ก่อนหน้าออกให้ — migration ไม่รันเองเพราะต้องใช้ npx/prettier ของ workspace)
+    ⚠️ host ที่ยังเป็น 'libs/**' ให้แก้ stories ก่อน ไม่งั้น alias ก็ยังกว้างเท่าเดิม (alias ตาม stories)
+------------------------------------------------------------
+finished  : 2026-07-30T16:23:41+0700
+status    : OK  (exit 0)
