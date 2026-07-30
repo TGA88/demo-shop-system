@@ -6,8 +6,8 @@ import EnvironmentPlugin from 'vite-plugin-environment';
 const config: StorybookConfig = {
   framework: '@storybook/react-vite',
   stories: [
-    '../../../libs/**/feature-*/**/*.stories.@(js|jsx|ts|tsx)',
-    '../../../libs/**/ui-*/**/*.stories.@(js|jsx|ts|tsx)',
+    '../../../libs/demo-shop-lib/**/feature-*/**/*.stories.@(js|jsx|ts|tsx)',
+    '../../../libs/demo-shop-lib/**/ui-*/**/*.stories.@(js|jsx|ts|tsx)',
   ],
   addons: [
     '@storybook/blocks',
@@ -24,8 +24,8 @@ const config: StorybookConfig = {
           '@': path.resolve(__dirname, '../../../'),
           '@root': path.resolve(__dirname, '../../../../../'),
           '@feature-product': path.resolve(__dirname, '../../../libs/demo-shop-lib/lib/feature-product/'),
-          '@ui-functions': path.resolve(__dirname, '../../../libs/demo-shop-lib/lib/ui-functions/'),
           '@ui-components': path.resolve(__dirname, '../../../libs/demo-shop-lib/lib/ui-components/'),
+          '@ui-functions': path.resolve(__dirname, '../../../libs/demo-shop-lib/lib/ui-functions/'),
           '@ui-state-redux': path.resolve(__dirname, '../../../libs/demo-shop-lib/lib/ui-state-redux/'),
         },
       },
